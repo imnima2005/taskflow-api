@@ -1,4 +1,7 @@
 from fastapi import FastAPI
+from app.core.config import get_settings
+
+settings = get_settings()
 
 app = FastAPI(
     title="TaskFlow API",
@@ -9,5 +12,6 @@ app = FastAPI(
 @app.get("/health", tags=['Health'])
 def health_check():
     return {
-        "status": "ok"
+        "status": "ok",
+        "environment": settings.environment
     }
