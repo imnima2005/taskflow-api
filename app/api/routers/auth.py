@@ -50,7 +50,7 @@ def login(
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Incorrect username/email or password",
-            headers={"WWW-Authenticated": "Bearer"}
+            headers={"WWW-Authenticate": "Bearer"}
         )
     if not user.is_active:
         raise HTTPException(

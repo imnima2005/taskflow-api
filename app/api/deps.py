@@ -21,7 +21,7 @@ def get_current_user(
     credential_exception = HTTPException(
         status_code= status.HTTP_401_UNAUTHORIZED,
         detail="Coudn't validate credentials",
-        headers={"WWW-Authenticate": "Bearee"}
+        headers={"WWW-Authenticate": "Bearer"}
     )
     try:
         payload = jwt.decode(
