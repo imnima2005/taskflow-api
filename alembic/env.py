@@ -1,5 +1,5 @@
 from app.core.config import get_settings
-from app.models import Base
+from app.models import User, Workspace, Project, Base
 
 from logging.config import fileConfig
 
@@ -7,6 +7,11 @@ from sqlalchemy import engine_from_config
 from sqlalchemy import pool
 
 from alembic import context
+
+from pathlib import Path
+import sys
+
+sys.path.append(str(Path(__file__).resolve().parents[1]))
 
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
